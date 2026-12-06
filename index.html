@@ -21,7 +21,18 @@ body {
     color: #dff9ff;
     min-height: 100vh;
     overflow-x: hidden;
+    transition: background 1s ease;
 }
+body[data-weather="clear"][data-phase="day"]{background:radial-gradient(circle at 20% 10%,rgba(255,190,70,.22),transparent 35%),linear-gradient(150deg,#17466a,#06223d 60%,#020816)}
+body[data-weather="clear"][data-phase="night"]{background:radial-gradient(circle at 80% 10%,rgba(125,145,255,.18),transparent 35%),linear-gradient(150deg,#182143,#061429 60%,#020816)}
+body[data-weather="cloudy"]{background:linear-gradient(150deg,#405366,#1b3146 60%,#061322)}
+body[data-weather="rain"]{background:linear-gradient(150deg,#26394d,#10273e 60%,#030b17)}
+body[data-weather="snow"]{background:linear-gradient(150deg,#678096,#314c66 60%,#101d31)}
+body[data-weather="storm"]{background:linear-gradient(150deg,#28213e,#111b35 60%,#020816)}
+#weatherFx{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0}
+body[data-weather="rain"] #weatherFx{opacity:.25;background:repeating-linear-gradient(105deg,transparent 0 24px,rgba(175,220,255,.55) 25px,transparent 27px 48px);animation:rainMove .6s linear infinite}
+body[data-weather="snow"] #weatherFx{opacity:.4;background-image:radial-gradient(circle,white 1px,transparent 2px),radial-gradient(circle,rgba(255,255,255,.8) 1px,transparent 2px);background-size:40px 40px,65px 65px;animation:snowMove 8s linear infinite}
+@keyframes rainMove{to{background-position:-16px 45px}}@keyframes snowMove{to{background-position:20px 120px,0 150px}}
 
 /* =========================
    ФОН
@@ -103,6 +114,7 @@ h1 {
     font-size: 13px;
     margin-top: 5px;
 }
+.header-left{display:flex;align-items:center;gap:14px}.language-picker{width:auto;min-width:110px;padding:9px;background:#061a2c;color:#8feeff;border:1px solid #00bddd;border-radius:8px}.weather-clock{min-width:125px;padding:7px 10px;text-align:center;border:1px solid rgba(0,220,255,.35);border-radius:9px;background:rgba(0,25,45,.8);line-height:1.35}.weather-clock-time{font-weight:bold;color:#fff;font-variant-numeric:tabular-nums}.weather-clock-info{font-size:11px;color:#8bdff3}
 
 /* =========================
    USER AREA
@@ -1083,6 +1095,7 @@ footer {
     .user-badge {
         width: 100%;
     }
+    .header-left{flex-wrap:wrap}.auth-area{flex-wrap:wrap}.weather-clock{min-width:105px}
 
     .supply-form {
         flex-direction: column;
@@ -1120,10 +1133,12 @@ footer {
 <body>
 
 <canvas id="hudCanvas"></canvas>
+<div id="weatherFx" aria-hidden="true"></div>
 
 <header>
     <div class="header-inner">
 
+        <div class="header-left">
         <div class="logo-title">
             <div class="logo">⚡</div>
 
@@ -1133,6 +1148,10 @@ footer {
                     Группа 3-400-25-201В • JARVIS SYSTEM
                 </div>
             </div>
+        </div>
+        <select id="languagePicker" class="language-picker" aria-label="Язык сайта" onchange="setSiteLanguage(this.value)">
+            <option value="ru">Русский</option><option value="tg">Тоҷикӣ</option><option value="en">English</option>
+        </select>
         </div>
 
         <div class="auth-area">
@@ -1150,6 +1169,8 @@ footer {
                 onclick="openAccountsModal()">
                 👥 Аккаунты
             </button>
+
+            <div class="weather-clock"><div id="dushanbeClock" class="weather-clock-time">--:--</div><div id="dushanbeWeather" class="weather-clock-info">Душанбе · погода…</div></div>
 
             <div
                 id="userBadge"
@@ -1873,7 +1894,8 @@ const DAYS = [
     { key: "СР", label: "Ср" },
     { key: "ЧТ", label: "Чт" },
     { key: "ПТ", label: "Пт" },
-    { key: "СБ", label: "Сб" }
+    { key: "СБ", label: "Сб" },
+    { key: "ВС", label: "Вс" }
 ];
 
 const INFO_ROLES = {
@@ -1882,7 +1904,8 @@ const INFO_ROLES = {
     developer: "Разработчик"
 };
 
-let activeDay = "ПН";
+function getTodayScheduleKey(){const d=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Dushanbe",weekday:"short"}).format(new Date());return ({Mon:"ПН",Tue:"ВТ",Wed:"СР",Thu:"ЧТ",Fri:"ПТ",Sat:"СБ",Sun:"ВС"})[d]||"ПН";}
+let activeDay = getTodayScheduleKey();
 
 
 function emptySchedule() {
@@ -2936,6 +2959,14 @@ function renderSchedule() {
 
     content.appendChild(title);
 
+    if (activeDay === "ВС") {
+        const off = document.createElement("div");
+        off.className = "day-empty";
+        off.textContent = tr("Воскресенье — выходной, занятий нет.");
+        content.appendChild(off);
+        return;
+    }
+
 
     if (lessons.length === 0) {
 
@@ -3007,6 +3038,7 @@ async function persistSchedule() {
 }
 
 async function addLesson() {
+    if (activeDay === "ВС") { alert(tr("В воскресенье занятий нет.")); return; }
     if (!isAdmin()) { alert("Только администратор может изменять расписание."); return; }
     const input = document.getElementById("lessonInput");
     const value = input.value.trim();
@@ -3900,8 +3932,6 @@ animateHUD();
    ЗАПУСК
 ===================================================== */
 
-renderDuty();
-setInterval(renderDuty, 60 * 1000);
 initializeSupabaseApp().catch(showDatabaseError);
 
 
@@ -3937,6 +3967,14 @@ document
 
     });
 
+const I18N={ru:{},tg:{"Технологический колледж":"Коллеҷи технологӣ","🔐 Войти":"🔐 Даромадан","👥 Аккаунты":"👥 Ҳисобҳо","Выйти":"Баромадан","Куратор":"Роҳбар","Староста":"Сардори гурӯҳ","Расписание":"Ҷадвали дарсҳо","Новости":"Хабарҳо","Дежурные":"Навбатдорӣ","Сегодня дежурит":"Имрӯз навбатдорӣ мекунад","Отпроситься / Отгул":"Дархости рухсатӣ","Предложение пойти вместе":"Пешниҳод","Принадлежности аудитории":"Лавозимоти синфхона","Причина":"Сабаб","Заявки":"Дархостҳо","Добавить в расписание":"Ба ҷадвал илова кардан","Опубликовать новость":"Нашр кардани хабар","Создать предложение":"Пешниҳод кардан","Голосовать":"Овоз додан","Удалить":"Нест кардан","Добавить":"Илова кардан","Выходной":"Истироҳат","Парта":"Миз","Воскресенье — выходной, занятий нет.":"Якшанбе — истироҳат, дарс нест.","В воскресенье занятий нет.":"Рӯзи якшанбе дарс нест."},en:{"Технологический колледж":"Technology College","🔐 Войти":"🔐 Sign in","👥 Аккаунты":"👥 Accounts","Выйти":"Sign out","Куратор":"Advisor","Староста":"Class representative","Расписание":"Class schedule","Новости":"News","Дежурные":"Duty rotation","Сегодня дежурит":"On duty today","Отпроситься / Отгул":"Absence request","Предложение пойти вместе":"Group suggestions","Принадлежности аудитории":"Classroom supplies","Причина":"Reason","Заявки":"Requests","Добавить в расписание":"Add to schedule","Опубликовать новость":"Publish news","Создать предложение":"Create suggestion","Голосовать":"Vote","Удалить":"Delete","Добавить":"Add","Выходной":"Day off","Парта":"Desk","Воскресенье — выходной, занятий нет.":"Sunday is a day off — no classes.","В воскресенье занятий нет.":"There are no classes on Sunday."}};
+let activeLanguage=localStorage.getItem("siteLanguage")||"ru";function tr(s){return (I18N[activeLanguage]&&I18N[activeLanguage][s])||s;}function langLocale(){return activeLanguage==="tg"?"tg-TJ":activeLanguage==="en"?"en-US":"ru-RU";}
+function setSiteLanguage(v){activeLanguage=I18N[v]?v:"ru";localStorage.setItem("siteLanguage",activeLanguage);document.documentElement.lang=activeLanguage;translatePage();renderSchedule();renderDuty();loadDushanbeWeather();}
+function translatePage(){const map=I18N[activeLanguage]||{};const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(!n.datasetBaseText)n.datasetBaseText=n.nodeValue;const raw=n.datasetBaseText.trim();const translated=map[raw]||raw;n.nodeValue=n.datasetBaseText.replace(raw,translated);}document.getElementById("languagePicker").value=activeLanguage;}
+function startClock(){const el=document.getElementById("dushanbeClock");const tick=()=>{el.textContent=new Intl.DateTimeFormat(langLocale(),{timeZone:"Asia/Dushanbe",hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(new Date());const today=getTodayScheduleKey();if(today!==activeDay){activeDay=today;renderSchedule();renderDuty();}};tick();setInterval(tick,1000);}
+async function loadDushanbeWeather(){const el=document.getElementById("dushanbeWeather");const fallbackPhase=Number(new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Dushanbe",hour:"numeric",hour12:false}).format(new Date()))>=6&&Number(new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Dushanbe",hour:"numeric",hour12:false}).format(new Date()))<19?"day":"night";document.body.dataset.weather="clear";document.body.dataset.phase=fallbackPhase;try{const u="https://api.open-meteo.com/v1/forecast?latitude=38.5598&longitude=68.7870&current=temperature_2m,is_day,precipitation,rain,showers,snowfall,weather_code,cloud_cover&timezone=Asia%2FDushanbe";const r=await fetch(u);if(!r.ok)throw new Error("Weather service unavailable");const c=(await r.json()).current,w=c.weather_code;let kind="clear",labels={ru:"Ясно",tg:"Офтобӣ",en:"Clear"},icon="☀️";if(w>=95){kind="storm";labels={ru:"Гроза",tg:"Раъду барқ",en:"Storm"};icon="⛈️"}else if(c.snowfall>0||(w>=71&&w<=86)){kind="snow";labels={ru:"Снег",tg:"Барф",en:"Snow"};icon="❄️"}else if(c.precipitation>0||c.rain>0||c.showers>0||(w>=51&&w<=67)){kind="rain";labels={ru:"Дождь",tg:"Борон",en:"Rain"};icon="🌧️"}else if(w>=45||c.cloud_cover>55){kind="cloudy";labels={ru:"Облачно",tg:"Абрнок",en:"Cloudy"};icon="☁️"}document.body.dataset.weather=kind;document.body.dataset.phase=c.is_day?"day":"night";el.textContent=`${icon} ${activeLanguage==="en"?"Dushanbe":"Душанбе"} · ${labels[activeLanguage]} ${Math.round(c.temperature_2m)}°C`;}catch(e){console.warn("Dushanbe weather request failed",e);el.textContent=activeLanguage==="en"?"Dushanbe · weather unavailable":"Душанбе · погода недоступна";}}
+function renderDuty(){const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Dushanbe",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()),v=t=>parts.find(x=>x.type===t).value,key=`${v("year")}-${v("month")}-${v("day")}`,[y,m,d]=key.split("-").map(Number),today=new Date(Date.UTC(y,m-1,d)),start=new Date(Date.UTC(2026,9,12));if(today.getUTCDay()===0)document.getElementById("dutyNumber").textContent=tr("Выходной");else{let n=0;for(let x=new Date(start);x<=today;x.setUTCDate(x.getUTCDate()+1))if(x.getUTCDay()!==0)n++;document.getElementById("dutyNumber").textContent=`${tr("Парта")} №${((n-1)%12)+1}`;}document.getElementById("dutyDate").textContent=new Date(`${key}T12:00:00+05:00`).toLocaleDateString(langLocale(),{timeZone:"Asia/Dushanbe",weekday:"long",day:"numeric",month:"long",year:"numeric"});}
+document.getElementById("languagePicker").value=activeLanguage;translatePage();renderDuty();setInterval(renderDuty,60*1000);startClock();loadDushanbeWeather();setInterval(loadDushanbeWeather,15*60*1000);
 </script>
 
 </body>
