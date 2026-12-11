@@ -29,6 +29,16 @@ body[data-weather="cloudy"]{background:linear-gradient(150deg,#405366,#1b3146 60
 body[data-weather="rain"]{background:linear-gradient(150deg,#26394d,#10273e 60%,#030b17)}
 body[data-weather="snow"]{background:linear-gradient(150deg,#678096,#314c66 60%,#101d31)}
 body[data-weather="storm"]{background:linear-gradient(150deg,#28213e,#111b35 60%,#020816)}
+body[data-weather="clear"][data-phase="day"] #weatherFx{opacity:.12;background:radial-gradient(circle at 50% 0%,rgba(255,220,130,.65),transparent 60%)}
+body[data-weather="clear"][data-phase="night"] #weatherFx{opacity:.32;background:radial-gradient(circle at 75% 12%,rgba(135,160,255,.5),transparent 42%),radial-gradient(circle at 15% 80%,rgba(80,110,220,.2),transparent 45%)}
+body[data-weather="cloudy"][data-phase="day"]{background:linear-gradient(150deg,#71899a,#3a5369 58%,#152b40)}
+body[data-weather="cloudy"][data-phase="night"]{background:linear-gradient(150deg,#26364e,#111f35 58%,#050d1b)}
+body[data-weather="rain"][data-phase="day"]{background:linear-gradient(150deg,#526d80,#263f55 58%,#0b1c2c)}
+body[data-weather="rain"][data-phase="night"]{background:linear-gradient(150deg,#18283d,#0b192d 58%,#020814)}
+body[data-weather="snow"][data-phase="day"]{background:linear-gradient(150deg,#a4bac8,#607d94 58%,#253c53)}
+body[data-weather="snow"][data-phase="night"]{background:linear-gradient(150deg,#34465e,#1b2b43 58%,#081323)}
+body[data-weather="storm"][data-phase="day"]{background:linear-gradient(150deg,#49445e,#252c48 58%,#0a1426)}
+body[data-weather="storm"][data-phase="night"]{background:linear-gradient(150deg,#19172f,#0b142b 58%,#020611)}
 #weatherFx{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0}
 body[data-weather="rain"] #weatherFx{opacity:.25;background:repeating-linear-gradient(105deg,transparent 0 24px,rgba(175,220,255,.55) 25px,transparent 27px 48px);animation:rainMove .6s linear infinite}
 body[data-weather="snow"] #weatherFx{opacity:.4;background-image:radial-gradient(circle,white 1px,transparent 2px),radial-gradient(circle,rgba(255,255,255,.8) 1px,transparent 2px);background-size:40px 40px,65px 65px;animation:snowMove 8s linear infinite}
@@ -1123,10 +1133,100 @@ footer {
 .news-item p { color:#d2edf2; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; }
 .news-meta { color:#6fc5d4; font-size:12px; margin-top:10px; }
 .news-item .delete-button { margin-top:10px; }
+.news-item.featured-news{border-color:rgba(255,205,90,.7);background:linear-gradient(135deg,rgba(70,54,18,.42),rgba(0,35,58,.55));box-shadow:0 0 24px rgba(255,190,60,.12)}
+.news-feature-label{display:inline-block;color:#ffd166;border:1px solid rgba(255,209,102,.55);border-radius:20px;padding:4px 10px;font-size:11px;font-weight:bold;letter-spacing:.06em;margin-bottom:12px}
+.news-vote-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.news-vote-button{border:1px solid #ffd166;background:rgba(255,209,102,.1);color:#ffe3a0;border-radius:8px;padding:8px 13px;cursor:pointer;font-weight:bold}
+.news-vote-button:hover{background:rgba(255,209,102,.22)}
+.news-vote-button:disabled{opacity:.6;cursor:default}
+.news-vote-count{color:#ffd166;font-size:13px}
 .news-empty, .news-login-note { color:#9fc3cc; line-height:1.5; }
 .duty-card { display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; }
 .duty-number { color:#fff; font-size:clamp(30px,6vw,52px); font-weight:bold; text-shadow:0 0 16px rgba(0,220,255,0.55); }
 .duty-date { color:#8bdff3; margin-top:5px; }
+
+
+/* =====================================================
+   LIGHT SKY THEME — белый и небесно-голубой
+   Погодные состояния сохраняются, меняется только палитра.
+===================================================== */
+:root{
+  color-scheme:light;
+  --sky:#62bdf2;
+  --sky-deep:#258dcc;
+  --sky-pale:#eaf7ff;
+  --ink:#173b56;
+  --muted:#587991;
+  --line:rgba(61,166,222,.28);
+  --glass:rgba(255,255,255,.84);
+}
+body{
+  color:var(--ink)!important;
+  background:linear-gradient(145deg,#fafdff 0%,#eaf7ff 52%,#d9efff 100%);
+}
+body[data-weather="clear"][data-phase="day"]{background:radial-gradient(circle at 78% 8%,rgba(255,226,145,.55),transparent 32%),linear-gradient(145deg,#ffffff 0%,#eaf8ff 55%,#ccecff 100%)}
+body[data-weather="clear"][data-phase="night"]{background:radial-gradient(circle at 82% 10%,rgba(126,190,255,.28),transparent 35%),linear-gradient(145deg,#edf6ff 0%,#dcecff 58%,#c9def5 100%)}
+body[data-weather="cloudy"][data-phase="day"]{background:linear-gradient(145deg,#fbfdff 0%,#e5f0f7 55%,#cbdde9 100%)}
+body[data-weather="cloudy"][data-phase="night"]{background:linear-gradient(145deg,#e9f0fa 0%,#d7e5f3 58%,#c2d5e9 100%)}
+body[data-weather="rain"][data-phase="day"]{background:linear-gradient(145deg,#f4faff 0%,#dcecf8 55%,#bfd9eb 100%)}
+body[data-weather="rain"][data-phase="night"]{background:linear-gradient(145deg,#e4edf8 0%,#cbdced 58%,#b5cde2 100%)}
+body[data-weather="snow"][data-phase="day"]{background:linear-gradient(145deg,#ffffff 0%,#f0f9ff 55%,#d8efff 100%)}
+body[data-weather="snow"][data-phase="night"]{background:linear-gradient(145deg,#f0f6ff 0%,#dceafa 58%,#cbdff2 100%)}
+body[data-weather="storm"][data-phase="day"]{background:linear-gradient(145deg,#edf2fb 0%,#d7e2f2 58%,#bdcfe5 100%)}
+body[data-weather="storm"][data-phase="night"]{background:linear-gradient(145deg,#e1e9f7 0%,#cbd8ed 58%,#b5c8e2 100%)}
+body::before{background:linear-gradient(rgba(55,156,213,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(55,156,213,.055) 1px,transparent 1px);background-size:46px 46px}
+#hudCanvas{opacity:.13}
+#weatherFx{mix-blend-mode:multiply}
+header{background:rgba(255,255,255,.88)!important;border-bottom:1px solid rgba(58,159,216,.25)!important;box-shadow:0 5px 24px rgba(54,130,174,.08);backdrop-filter:blur(16px)}
+h1{color:#16476a!important;text-shadow:none!important}
+.subtitle,.section-title,.section-title span{color:#278ecb!important}
+.logo{border-color:#58b9ee!important;color:#278ecb;box-shadow:0 0 14px rgba(72,177,232,.24),inset 0 0 15px rgba(72,177,232,.12)!important}
+.language-picker,.weather-clock{background:rgba(240,249,255,.95)!important;color:#245879!important;border:1px solid #a8d8f3!important}
+.weather-clock-time,.weather-clock-info{color:#286d99!important}
+.auth-button,.admin-accounts-btn,.profile-secondary-button{background:#e5f5ff!important;color:#237fb5!important;border:1px solid #83c9ef!important}
+.auth-button:hover,.admin-accounts-btn:hover,.profile-secondary-button:hover{background:#d3edfc!important;box-shadow:0 5px 16px rgba(52,151,207,.18)!important}
+.user-badge,.profile-summary,.info-panel,.info-card,.section,.card,.schedule-editor,.news-item,.supply-item,.proposal-item,.absence-item{background:rgba(255,255,255,.82)!important;border-color:rgba(66,164,218,.28)!important;box-shadow:0 8px 26px rgba(48,119,160,.07)}
+.user-badge{color:#244d68!important}
+.user-name,.profile-details strong,.info-title,.info-value,.section-title,.card h3,.schedule-editor h3,.modal-title{color:#174d70!important;text-shadow:none!important}
+.user-role,.profile-details span,.profile-note,.info-value,.card p,.news-meta,.duty-date{color:#587991!important}
+.profile-large-default-avatar,.default-avatar{background:#e3f4ff!important;color:#287eae!important}
+.user-avatar,.profile-large-avatar,.profile-large-default-avatar{border-color:#79c6ed!important;box-shadow:0 0 12px rgba(75,170,220,.18)!important}
+.logout-button,.delete-button{background:#fff0f1!important;color:#c34d60!important;border:1px solid #f0b8c0!important}
+.container{color:var(--ink)}
+.info-title{color:#2b8fc5!important}
+.info-value{color:#315a73!important}
+.section{background:rgba(255,255,255,.68)!important;border:1px solid rgba(74,166,216,.2)!important;border-radius:18px;backdrop-filter:blur(10px)}
+.section-title{border-color:rgba(73,164,213,.2)!important}
+.schedule-editor input,.schedule-editor textarea,.news-composer input,.news-composer textarea,.form-group input,.form-group textarea,.form-group select,input,textarea,select{background:#f8fcff!important;color:#214b67!important;border:1px solid #b8dcef!important}
+input::placeholder,textarea::placeholder{color:#8aa9bc!important}
+select:focus,input:focus,textarea:focus{outline:none;border-color:#58b6e8!important;box-shadow:0 0 0 3px rgba(83,181,232,.15)!important}
+button,.primary-button,.card button{transition:all .22s ease}
+.primary-button{background:linear-gradient(135deg,#64c4f2,#319bd7)!important;color:#fff!important;border:1px solid #55afe0!important;box-shadow:0 5px 14px rgba(48,148,205,.18)}
+.primary-button:hover{background:linear-gradient(135deg,#4db5e9,#238acb)!important;box-shadow:0 8px 20px rgba(48,148,205,.24)!important}
+.schedule-table-wrapper{background:rgba(255,255,255,.82)!important;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table{background:transparent!important;color:#244d68!important}
+th{background:#dff2ff!important;color:#246c98!important;border-color:#c3e3f5!important}
+td{background:rgba(255,255,255,.72)!important;color:#315a73!important;border-color:#d8eaf5!important}
+tr:hover td{background:#edf8ff!important}
+.delete-button:hover,.logout-button:hover{background:#ffe1e5!important}
+.modal{background:rgba(33,75,103,.28)!important;backdrop-filter:blur(5px)}
+.modal-box{background:rgba(255,255,255,.98)!important;color:#244d68!important;border:1px solid #b9def1!important;box-shadow:0 18px 55px rgba(37,104,145,.2)!important}
+.close-modal{color:#477b9b!important}
+.auth-tab{background:#edf7fd!important;color:#4b7894!important;border-color:#c8e4f4!important}
+.auth-tab.active{background:#d9f0ff!important;color:#207eB7!important;border-color:#81c7eb!important}
+.form-group label{color:#315f7b!important}
+.news-item{border:1px solid rgba(74,166,216,.28)!important;background:rgba(255,255,255,.88)!important}
+.news-item h3{color:#2188c2!important}
+.news-item p{color:#31566e!important}
+.news-meta{color:#7294a9!important}
+.news-empty,.news-login-note{color:#64849a!important}
+.duty-number{color:#238bc5!important;text-shadow:0 2px 10px rgba(67,166,218,.2)!important}
+#newsComposer{color:#244d68}
+/* Сохраняем читаемость текста в оставшихся карточках и всплывающих окнах */
+.card,.info-card,.supply-item,.proposal-item,.absence-item,.modal-box{color:#31566e!important}
+.card h3,.card strong,.modal-box h2,.modal-box h3{color:#174d70!important}
+@media(max-width:760px){header{background:rgba(255,255,255,.94)!important}.header-inner{gap:12px}.section{backdrop-filter:blur(7px)}}
+
 </style>
 </head>
 
@@ -1930,6 +2030,7 @@ let proposals = [];
 let supplies = [];
 let absences = [];
 let newsPosts = [];
+let newsVotesToday = [];
 let accounts = [];
 let currentUser = null;
 let siteRealtimeChannel = null;
@@ -1952,17 +2053,18 @@ async function loadSiteData() {
     if (!currentUser) return;
 
     const [scheduleResult, infoResult, suppliesResult, proposalResult,
-        votesResult, absenceResult, newsResult] = await Promise.all([
+        votesResult, absenceResult, newsResult, newsVotesResult] = await Promise.all([
         supabaseClient.from("schedule").select("id, day, position, lesson").order("position"),
         supabaseClient.from("site_info").select("role, name, photo"),
         supabaseClient.from("supplies").select("id, name").order("id"),
         supabaseClient.from("proposals").select("id, text, created_by, created_at").order("created_at"),
         supabaseClient.from("proposal_votes").select("proposal_id, user_id"),
         supabaseClient.from("absences").select("id, user_id, display_name, reason, status, created_at").order("created_at"),
-        supabaseClient.from("news_posts").select("id, title, body, created_by, created_at").order("created_at", { ascending: false })
+        supabaseClient.from("news_posts").select("id, title, body, created_by, created_at").order("created_at", { ascending: false }),
+        supabaseClient.from("news_votes").select("news_id, user_id, vote_date").eq("vote_date", getDushanbeDateKey())
     ]);
 
-    for (const result of [scheduleResult, infoResult, suppliesResult, proposalResult, votesResult, absenceResult, newsResult]) {
+    for (const result of [scheduleResult, infoResult, suppliesResult, proposalResult, votesResult, absenceResult, newsResult, newsVotesResult]) {
         if (result.error) throw result.error;
     }
 
@@ -1996,6 +2098,7 @@ async function loadSiteData() {
     }));
 
     newsPosts = newsResult.data || [];
+    newsVotesToday = newsVotesResult.data || [];
     renderNews();
     renderSchedule();
     renderInfo();
@@ -2013,7 +2116,7 @@ async function loadCurrentProfile(user) {
         currentUser = null;
         accounts = [];
         schedule = emptySchedule();
-        proposals = []; supplies = []; absences = [];
+        proposals = []; supplies = []; absences = []; newsVotesToday = [];
         renderSchedule(); renderInfo(); renderSupplies(); renderProposals(); renderAbsences(); newsPosts = []; renderNews();
         updateAuthUI();
         return;
@@ -2043,6 +2146,7 @@ function subscribeSiteRealtime() {
         .on("postgres_changes", { event: "*", schema: "public", table: "proposal_votes" }, () => loadSiteData().catch(console.error))
         .on("postgres_changes", { event: "*", schema: "public", table: "absences" }, () => loadSiteData().catch(console.error))
         .on("postgres_changes", { event: "*", schema: "public", table: "news_posts" }, () => loadSiteData().catch(console.error))
+        .on("postgres_changes", { event: "*", schema: "public", table: "news_votes" }, () => loadSiteData().catch(console.error))
         .subscribe();
 }
 async function initializeSupabaseApp() {
@@ -3374,6 +3478,12 @@ async function deleteSupply(index) {
 /* =====================================================
    НОВОСТИ
 ===================================================== */
+function getDushanbeDateKey(date = new Date()) {
+    const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dushanbe", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
+    const part = type => parts.find(item => item.type === type).value;
+    return `${part("year")}-${part("month")}-${part("day")}`;
+}
+
 function renderNews() {
     const list = document.getElementById("newsList"), note = document.getElementById("newsLoginNote");
     if (!list || !note) return;
@@ -3381,20 +3491,61 @@ function renderNews() {
     list.innerHTML = "";
     if (!currentUser) return;
     if (!newsPosts.length) { list.innerHTML = "<div class='news-empty'>Новости пока не опубликованы.</div>"; return; }
-    newsPosts.forEach(post => {
-        const article = document.createElement("article"); article.className = "news-item";
-        const heading = document.createElement("h3"); heading.textContent = post.title;
-        const body = document.createElement("p"); body.textContent = post.body;
-        const meta = document.createElement("div"); meta.className = "news-meta";
-        meta.textContent = new Date(post.created_at).toLocaleString("ru-RU");
-        article.append(heading, body, meta);
-        if (isAdmin()) {
-            const remove = document.createElement("button"); remove.className = "delete-button";
-            remove.textContent = "Удалить"; remove.onclick = () => deleteNews(post.id); article.appendChild(remove);
-        }
-        list.appendChild(article);
+
+    // Каждый день показывается только одна новость с наибольшим числом голосов за текущую дату.
+    // Если сегодня ещё никто не голосовал, временно показывается самая свежая публикация.
+    const counts = new Map();
+    newsVotesToday.forEach(vote => counts.set(String(vote.news_id), (counts.get(String(vote.news_id)) || 0) + 1));
+    const ranked = [...newsPosts].sort((a, b) => {
+        const difference = (counts.get(String(b.id)) || 0) - (counts.get(String(a.id)) || 0);
+        return difference || new Date(b.created_at) - new Date(a.created_at);
     });
+    const post = ranked[0];
+    if (!post) return;
+
+    const article = document.createElement("article");
+    article.className = "news-item featured-news";
+    const label = document.createElement("div"); label.className = "news-feature-label";
+    label.textContent = "⭐ САМАЯ ПОПУЛЯРНАЯ НОВОСТЬ ДНЯ";
+    const heading = document.createElement("h3"); heading.textContent = post.title;
+    const body = document.createElement("p"); body.textContent = post.body;
+    const meta = document.createElement("div"); meta.className = "news-meta";
+    meta.textContent = new Date(post.created_at).toLocaleString(langLocale(), { timeZone: "Asia/Dushanbe" });
+    article.append(label, heading, body, meta);
+
+    const voteRow = document.createElement("div"); voteRow.className = "news-vote-row";
+    const alreadyVoted = newsVotesToday.some(vote => String(vote.news_id) === String(post.id) && vote.user_id === currentUser.id);
+    const voteButton = document.createElement("button"); voteButton.className = "news-vote-button";
+    voteButton.textContent = alreadyVoted ? "✓ Вы проголосовали сегодня" : "👍 Нравится";
+    voteButton.disabled = alreadyVoted;
+    voteButton.onclick = () => voteForNews(post.id);
+    const count = document.createElement("span"); count.className = "news-vote-count";
+    count.textContent = `👍 ${counts.get(String(post.id)) || 0} голосов сегодня`;
+    voteRow.append(voteButton, count);
+    article.appendChild(voteRow);
+
+    if (isAdmin()) {
+        const remove = document.createElement("button"); remove.className = "delete-button";
+        remove.textContent = "Удалить"; remove.onclick = () => deleteNews(post.id); article.appendChild(remove);
+    }
+    list.appendChild(article);
 }
+
+async function voteForNews(newsId) {
+    if (!currentUser) { openAuthModal(); return; }
+    const alreadyVoted = newsVotesToday.some(vote => String(vote.news_id) === String(newsId) && vote.user_id === currentUser.id);
+    if (alreadyVoted) return;
+    const { data, error } = await supabaseClient.from("news_votes")
+        .insert({ news_id: String(newsId), user_id: currentUser.id, vote_date: getDushanbeDateKey() })
+        .select("news_id, user_id, vote_date").single();
+    if (error) {
+        if (error.code === "23505") { alert("Вы уже голосовали за эту новость сегодня."); return; }
+        return showDatabaseError(error);
+    }
+    newsVotesToday.push(data);
+    renderNews();
+}
+
 async function addNews() {
     if (!isAdmin()) { alert("Публиковать новости могут только администратор и владелец."); return; }
     const titleInput = document.getElementById("newsTitle"), bodyInput = document.getElementById("newsText");
@@ -3409,7 +3560,9 @@ async function deleteNews(id) {
     if (!isAdmin()) return;
     const { error } = await supabaseClient.from("news_posts").delete().eq("id", id);
     if (error) return showDatabaseError(error);
-    newsPosts = newsPosts.filter(post => post.id !== id); renderNews();
+    newsPosts = newsPosts.filter(post => post.id !== id);
+    newsVotesToday = newsVotesToday.filter(vote => String(vote.news_id) !== String(id));
+    renderNews();
 }
 function renderDuty() {
     const dateParts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tashkent", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
@@ -3911,8 +4064,10 @@ function animateHUD() {
         );
 
 
-        ctx.fillStyle =
-            `rgba(0,220,255,${p.alpha})`;
+        const particleColor = document.body.dataset.weather === "snow" ? "210,240,255" :
+            document.body.dataset.weather === "storm" ? "165,145,255" :
+            document.body.dataset.weather === "clear" && document.body.dataset.phase === "day" ? "255,205,120" : "0,220,255";
+        ctx.fillStyle = `rgba(${particleColor},${p.alpha})`;
 
 
         ctx.fill();
@@ -3972,7 +4127,32 @@ let activeLanguage=localStorage.getItem("siteLanguage")||"ru";function tr(s){ret
 function setSiteLanguage(v){activeLanguage=I18N[v]?v:"ru";localStorage.setItem("siteLanguage",activeLanguage);document.documentElement.lang=activeLanguage;translatePage();renderSchedule();renderDuty();loadDushanbeWeather();}
 function translatePage(){const map=I18N[activeLanguage]||{};const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(!n.datasetBaseText)n.datasetBaseText=n.nodeValue;const raw=n.datasetBaseText.trim();const translated=map[raw]||raw;n.nodeValue=n.datasetBaseText.replace(raw,translated);}document.getElementById("languagePicker").value=activeLanguage;}
 function startClock(){const el=document.getElementById("dushanbeClock");const tick=()=>{el.textContent=new Intl.DateTimeFormat(langLocale(),{timeZone:"Asia/Dushanbe",hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(new Date());const today=getTodayScheduleKey();if(today!==activeDay){activeDay=today;renderSchedule();renderDuty();}};tick();setInterval(tick,1000);}
-async function loadDushanbeWeather(){const el=document.getElementById("dushanbeWeather");const fallbackPhase=Number(new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Dushanbe",hour:"numeric",hour12:false}).format(new Date()))>=6&&Number(new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Dushanbe",hour:"numeric",hour12:false}).format(new Date()))<19?"day":"night";document.body.dataset.weather="clear";document.body.dataset.phase=fallbackPhase;try{const u="https://api.open-meteo.com/v1/forecast?latitude=38.5598&longitude=68.7870&current=temperature_2m,is_day,precipitation,rain,showers,snowfall,weather_code,cloud_cover&timezone=Asia%2FDushanbe";const r=await fetch(u);if(!r.ok)throw new Error("Weather service unavailable");const c=(await r.json()).current,w=c.weather_code;let kind="clear",labels={ru:"Ясно",tg:"Офтобӣ",en:"Clear"},icon="☀️";if(w>=95){kind="storm";labels={ru:"Гроза",tg:"Раъду барқ",en:"Storm"};icon="⛈️"}else if(c.snowfall>0||(w>=71&&w<=86)){kind="snow";labels={ru:"Снег",tg:"Барф",en:"Snow"};icon="❄️"}else if(c.precipitation>0||c.rain>0||c.showers>0||(w>=51&&w<=67)){kind="rain";labels={ru:"Дождь",tg:"Борон",en:"Rain"};icon="🌧️"}else if(w>=45||c.cloud_cover>55){kind="cloudy";labels={ru:"Облачно",tg:"Абрнок",en:"Cloudy"};icon="☁️"}document.body.dataset.weather=kind;document.body.dataset.phase=c.is_day?"day":"night";el.textContent=`${icon} ${activeLanguage==="en"?"Dushanbe":"Душанбе"} · ${labels[activeLanguage]} ${Math.round(c.temperature_2m)}°C`;}catch(e){console.warn("Dushanbe weather request failed",e);el.textContent=activeLanguage==="en"?"Dushanbe · weather unavailable":"Душанбе · погода недоступна";}}
+async function loadDushanbeWeather(){
+    const el = document.getElementById("dushanbeWeather");
+    const hour = Number(new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Dushanbe", hour: "numeric", hour12: false }).format(new Date()));
+    const fallbackPhase = hour >= 6 && hour < 19 ? "day" : "night";
+    document.body.dataset.phase = fallbackPhase;
+    document.body.dataset.weather = "clear";
+    try {
+        const url = "https://api.open-meteo.com/v1/forecast?latitude=38.5598&longitude=68.7870&current=temperature_2m,is_day,precipitation,rain,showers,snowfall,weather_code,cloud_cover&timezone=Asia%2FDushanbe";
+        const response = await fetch(url, { cache: "no-store" });
+        if (!response.ok) throw new Error("Weather service unavailable");
+        const current = (await response.json()).current;
+        const code = current.weather_code;
+        let kind = "clear", labels = { ru: "Ясно", tg: "Офтобӣ", en: "Clear" }, icon = "☀️";
+        if (code >= 95) { kind = "storm"; labels = { ru: "Гроза", tg: "Раъду барқ", en: "Storm" }; icon = "⛈️"; }
+        else if (current.snowfall > 0 || (code >= 71 && code <= 86)) { kind = "snow"; labels = { ru: "Снег", tg: "Барф", en: "Snow" }; icon = "❄️"; }
+        else if (current.precipitation > 0 || current.rain > 0 || current.showers > 0 || (code >= 51 && code <= 67)) { kind = "rain"; labels = { ru: "Дождь", tg: "Борон", en: "Rain" }; icon = "🌧️"; }
+        else if (code >= 45 || current.cloud_cover > 55) { kind = "cloudy"; labels = { ru: "Облачно", tg: "Абрнок", en: "Cloudy" }; icon = "☁️"; }
+        document.body.dataset.weather = kind;
+        document.body.dataset.phase = current.is_day ? "day" : "night";
+        const city = activeLanguage === "en" ? "Dushanbe" : activeLanguage === "tg" ? "Душанбе" : "Душанбе";
+        el.textContent = `${icon} ${city} · ${labels[activeLanguage]} ${Math.round(current.temperature_2m)}°C`;
+    } catch (error) {
+        console.warn("Dushanbe weather request failed", error);
+        el.textContent = activeLanguage === "en" ? "Dushanbe · weather unavailable" : "Душанбе · погода недоступна";
+    }
+}
 function renderDuty(){const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Dushanbe",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()),v=t=>parts.find(x=>x.type===t).value,key=`${v("year")}-${v("month")}-${v("day")}`,[y,m,d]=key.split("-").map(Number),today=new Date(Date.UTC(y,m-1,d)),start=new Date(Date.UTC(2026,9,12));if(today.getUTCDay()===0)document.getElementById("dutyNumber").textContent=tr("Выходной");else{let n=0;for(let x=new Date(start);x<=today;x.setUTCDate(x.getUTCDate()+1))if(x.getUTCDay()!==0)n++;document.getElementById("dutyNumber").textContent=`${tr("Парта")} №${((n-1)%12)+1}`;}document.getElementById("dutyDate").textContent=new Date(`${key}T12:00:00+05:00`).toLocaleDateString(langLocale(),{timeZone:"Asia/Dushanbe",weekday:"long",day:"numeric",month:"long",year:"numeric"});}
 document.getElementById("languagePicker").value=activeLanguage;translatePage();renderDuty();setInterval(renderDuty,60*1000);startClock();loadDushanbeWeather();setInterval(loadDushanbeWeather,15*60*1000);
 </script>
